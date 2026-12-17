@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-    content=" Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data.">
-  <meta name="keywords" content="Gaussian Splatting, Cinematic Anatomy Rendering, Interactive Visualization">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ClipGS: Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data</title>
-
+  <meta name="description" content="Explore five medical scenes with moving clipping planes. ClipGS learns a 3D Gaussian representation for interactive cinematic rendering. MICCAI 2025 oral presentation.">
+  <meta property="og:title" content="ClipGS · MICCAI 2025">
+  <meta property="og:description" content="Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data">
+  <meta property="og:image" content="https://med-air.github.io/ClipGS/assets/images/orbit.jpg">
+  <link rel="icon" href="./static/images/clipgs.svg">
+  <link rel="stylesheet" href="./static/css/clipgs.css">
+  <script defer src="./static/js/clipgs.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
@@ -22,304 +24,137 @@
 
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bootstrap.min.css">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="stylesheet" href="./static/css/app.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <link rel="stylesheet" href="./static/css/custom.css">
-  <link rel="stylesheet" href="./static/css/own.min.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <script src="./static/js/video_comparison.js"></script>
-  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML"></script>
-
-  <style>
-    .gradient-text {
-        background-image: linear-gradient(to right, #b59f00, green, blue);
-        /* Darker yellow */
-        -webkit-background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        background-clip: text;
-        font-weight: bold;
-        /* Make the text bold */
-    }
-
-    .title.is-1.publication-title {
-        font-size: 48px;
-        font-weight: bold;
-        background-image: linear-gradient(to right, #b59f00, green, blue);
-        /* Darker yellow */
-        -webkit-background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        background-clip: text;
-    }
-
-    .interpolation-image-small {
-        width: 75%;
-        border-radius: 5px;
-        display: block;
-        margin: 0 auto;
-    }
-
-    .subtitle.has-text-centered-small {
-        width: 75%;
-        margin: 0 auto;
-    }
-
-    /* Add horizontal scrolling for code blocks */
-    pre code {
-        overflow-x: auto;
-        white-space: pre;
-        word-wrap: normal;
-    }
-    
-    pre {
-        overflow-x: auto;
-    }
-    </style>
-
 </head>
+<body id="top">
+  <header>
+    <nav class="wide" aria-label="Page navigation">
+      <a class="brand" href="#top"><img src="./static/images/clipgs.svg" width="32" height="32" alt="">ClipGS</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#resources">Resources</a>
+      <a href="#BibTeX">Cite</a>
+    </nav>
+  </header>
 
-<body>
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title" style="font-size: 38px;">
-              <p class="word1 shakefont " style="margin-right: -10px; color: #fa3a3a;font-family:PressStart2P">Clip</p>
-              <p class="word2 shakefont " style="margin-right: -2px; color: #da8d22;font-family:PressStart2P">G</p>
-              <p class="word3 shakefont " style="margin-right: -2px; color: #fc7506;font-family:PressStart2P">S</p>
-              : Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data</h1>
-            <h2 class="subtitle is-3 publication-subtitle">MICCAI 2025, Oral</h2>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://chengkunli96.github.io/">Chengkun Li</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="https://dblp.org/pid/239/9969.html">Yuqi Tong</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="https://ck-kai.github.io/">Kai Chen</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=4nk3hAgAAAAJ&hl=en">Zhenya Yang</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="https://www.researchgate.net/profile/Ruiyang_Li9">Ruiyang Li</a><sup>1</sup> · </span>
-              <br>
-              <span class="author-block">
-                <a href="https://shiqiu0419.github.io/">Shi Qiu</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="https://www.med.cuhk.edu.hk/staff/dr-chan-ying-kuen-jason">Jason Ying-Kuen Chan</a><sup>2</sup> · </span>
-              <span class="author-block">
-                <a href="http://www.cse.cuhk.edu.hk/~pheng/">Pheng-Ann Heng</a><sup>1</sup> · </span>
-              <span class="author-block">
-                <a href="http://www.cse.cuhk.edu.hk/~qdou/">Qi Dou</a><sup>1</sup></span>
-            </div>
+  <main>
+    <div class="wide intro">
+      <p class="venue">MICCAI 2025 <span>Oral presentation</span></p>
+      <h1><strong>ClipGS:</strong> Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data</h1>
+      <div class="authors">
+        <span class="author"><a href="https://chengkunli96.github.io/">Chengkun Li</a><sup>1</sup></span>
+        <span class="author"><a href="https://dblp.org/pid/239/9969.html">Yuqi Tong</a><sup>1</sup></span>
+        <span class="author"><a href="https://ck-kai.github.io/">Kai Chen</a><sup>1</sup></span>
+        <span class="author"><a href="https://scholar.google.com/citations?user=4nk3hAgAAAAJ&amp;hl=en">Zhenya Yang</a><sup>1</sup></span>
+        <span class="author"><a href="https://www.researchgate.net/profile/Ruiyang_Li9">Ruiyang Li</a><sup>1</sup></span> <br>
+        <span class="author"><a href="https://shiqiu0419.github.io/">Shi Qiu</a><sup>1</sup></span>
+        <span class="author"><a href="https://www.med.cuhk.edu.hk/staff/dr-chan-ying-kuen-jason">Jason Ying-Kuen Chan</a><sup>2</sup></span>
+        <span class="author"><a href="https://www.cse.cuhk.edu.hk/~pheng/">Pheng-Ann Heng</a><sup>1</sup></span>
+        <span class="author"><a href="https://www.cse.cuhk.edu.hk/~qdou/">Qi Dou</a><sup>1</sup></span>
+      </div>
+      <p class="affiliations"><span><sup>1</sup>&nbsp;Department of Computer Science and Engineering</span> <span><sup>2</sup>&nbsp;Department of Otorhinolaryngology, Head and Neck Surgery</span><br>The Chinese University of Hong Kong</p>
+      <div class="actions">
+        <a class="primary" href="https://papers.miccai.org/miccai-2025/0155-Paper0380.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Paper</a>
+        <a href="https://arxiv.org/abs/2507.06647">arXiv <span aria-hidden="true">↗</span></a>
+        <a href="#resources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code &amp; data</a>
+        <a href="#BibTeX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v7l-4 5m-2-5h6M15 6h6v7l-4 5m-2-5h6M4 6v7M15 6v7"/></svg>BibTeX</a>
+      </div>
+    </div>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>Dept. of Computer Science and Engineering, The Chinese University of Hong Kong</span><br>
-              <span class="author-block"><sup>2</sup>Dept. of Otorhinolaryngology, Head and Neck Surgery, The Chinese University of Hong Kong</span>
-            </div>
-            <!-- <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>*</sup>Equal Contributions</span>
-            </div> -->
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <!-- <span class="link-block">
-                <a href="https://arxiv.org/pdf/2011.12948"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span> -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2507.06647" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <!-- Code Link. -->
-                <span class="link-block">
-                  <a href="https://github.com/med-air/ClipGS"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code Coming Soon</span>
-                  </a>
-                </span>
-              </div>
-
-            </div>
+    <figure class="wide" aria-label="Five-scene demonstration">
+      <div class="player">
+        <div class="screen">
+          <video id="orbit" muted playsinline loop controls width="1400" height="276" poster="./assets/images/orbit.jpg"
+            src="./assets/videos/clipgs-orbit.mp4" aria-label="Five ClipGS scenes rotating as the horizontal clipping plane moves"></video>
+          <div class="names" aria-hidden="true">
+            <span>Head</span><span>Skull</span><span>Thorax</span><span>Liver and kidney</span><span>Lower limb</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <!-- <video id="teaser" autoplay muted loop playsinline height="100%">
-          <source src="./static/videos/teaser.mp4" type="video/mp4">
-        </video> -->
-        <img src="./assets/images/teaser.png" class="interpolation-image-small" />
-        <br>
-        <h2 class="subtitle has-text-centered-small">
-          <span class="gradient-text" font-weight: bold>ClipGS</span> is the first interactive cinematic rendering for volumetric medical data visualization that 
-          allow users to observe the internal structures and details under the queried view and clipping plane.
-        </h2>
-      </div>
-    </div>
-  </section>
-
-  <section class="hero is-light is-small">
-    <div class="hero-body">
-      <div class="container">
-        <div id="results-carousel" class="carousel results-carousel">
-          <div class="item item-ketchup">
-            <video poster="" id="ketchup" autoplay controls muted loop playsinline height="100%" onloadedmetadata="this.playbackRate=0.75">
-              <source src="./assets/videos/video2_slide1_low.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item item-plane">
-            <video poster="" id="plane" autoplay controls muted loop playsinline height="100%" onloadedmetadata="this.playbackRate=0.75">
-              <source src="./assets/videos/video2_slide2_low.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item item-fox">
-            <video poster="" id="fox" autoplay controls muted loop playsinline height="100%" onloadedmetadata="this.playbackRate=0.75">
-              <source src="./assets/videos/video2_slide4_low.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item item-toast">
-            <video poster="" id="toast" autoplay controls muted loop playsinline height="100%" onloadedmetadata="this.playbackRate=0.75">
-              <source src="./assets/videos/video2_slide3_low.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item item-ruins">
-            <video poster="" id="ruins" autoplay controls muted loop playsinline height="100%" onloadedmetadata="this.playbackRate=0.75">
-              <source src="./assets/videos/video2_slide5_low.mp4" type="video/mp4">
-            </video>
-          </div>
+        <div class="scene-switch" hidden>
+          <button id="previous" aria-label="Previous scene">←</button>
+          <span id="scene" aria-live="polite">Head</span>
+          <button id="next" aria-label="Next scene">→</button>
+        </div>
+        <div class="controls" hidden>
+          <button id="play" aria-label="Play animation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+          </button>
+          <input id="timeline" aria-label="Animation frame" type="range" min="0" max="199" value="0">
+          <span class="height">Plane Z <span id="height">1.49</span></span>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              The visualization of volumetric medical data is crucial for enhancing diagnostic accuracy and improving surgical planning and education. 
-              Cinematic rendering techniques significantly enrich this process by providing high-quality visualizations that convey intricate anatomical details, thereby facilitating better understanding and decision-making in medical contexts. 
-              However, the high computing cost and low rendering speed limit the requirement of interactive visualization in practical applications. In this paper, we introduce <span class="gradient-text">ClipGS</span>, an innovative Gaussian splatting framework with the clipping plane supported, for interactive cinematic visualization of volumetric medical data. 
-              To address the challenges posed by dynamic interactions, we propose a learnable truncation scheme that automatically adjusts the visibility of Gaussian primitives in response to the clipping plane. 
-              Besides, we also design an adaptive adjustment model to dynamically adjust the deformation of Gaussians and refine the rendering performance.
-              We validate our method on five volumetric medical data (including CT and anatomical slice data), and reach an average 36.635 PSNR rendering quality with 156 FPS and 16.1 MB model size, outperforming state-of-the-art methods in rendering quality and efficiency.
-            </p>
-          </div>
+      <figcaption>ClipGS lets you change the viewpoint and cut through a volume with a single model. The animation shows all five retrained models.</figcaption>
+    </figure>
+
+    <section id="resources">
+      <h2>Code and data</h2>
+      <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+        <span><b>Access restricted.</b> Sign in to GitHub and Hugging Face with an authorized account or <a href="mailto:chengkunli@link.cuhk.edu.hk?subject=ClipGS%20access">contact the authors</a>.</span>
+      </p>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/chengkunli96/ClipGS">Code <span aria-hidden="true">↗</span></a></dt>
+          <dd>Train and evaluate ClipGS, or explore a checkpoint in the interactive viewer.</dd>
         </div>
-      </div>
-      <!-- Paper video. -->
-      <!-- <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-video">
-            <iframe src="https://drive.google.com/file/d/1eh7vxRxer7gfvPhs8jDE56oRjayBc9oe/preview"
-                    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
+        <div>
+          <dt><a href="https://huggingface.co/datasets/chengkunli96/ClipGS">Dataset <span aria-hidden="true">↗</span></a></dt>
+          <dd>4,500 training and 500 test images with camera poses and clipping planes. Thorax has 500 training views. The other four scenes have 1,000 each.</dd>
         </div>
-      </div> -->
-      <!--/ Paper video. -->
-    </div>
-  </section>
+        <div>
+          <dt><a href="https://huggingface.co/chengkunli96/ClipGS">Checkpoints <span aria-hidden="true">↗</span></a></dt>
+          <dd>Five models retrained from scratch for 40,000 steps each. Each archive contains the Gaussian point cloud and the adjustment network.</dd>
+        </div>
+        <div>
+          <dt><a href="https://huggingface.co/datasets/chengkunli96/ClipGS/blob/main/clipgs-blender-example.zip">Blender example <span aria-hidden="true">↗</span></a></dt>
+          <dd>Open the Skull example in Blender 4.3.2 and move <code>Plane_Cutter</code> along Z. The package includes a frozen CT grid and Bioxel Nodes 1.0.4. No add-on installation is required.</dd>
+        </div>
+      </dl>
+    </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">Overview</h2>
-      <img src="./assets/images/method.png" class="interpolation-image" />
-      <div style="margin-top: 1rem;">
-        <p>
-            For a given volumetric medical data, our method implements a real-time cinematic rendering for a given query view and clipping plane. 
-            Firstly, we use a ray-tracing renderer to generate a sparse cinematic image sequence under random camera views and random clipping plane.
-            Then, we optimize a random initialized 3D Gaussian point cloud from these images. 
-            For doing this, We introduce a learnable attribute to the Gaussian primitive to automatically control the visibility with the query clipping plane. 
-            To refine the rendering quality, we design an adaptive adjustment model to dynamically adjust the position and shape of visible Gaussian under the specific clipping plane. 
-            During Trainning, we employ a two-step optimization strategy in our method. Firstly, we train the GS with our learnable truncation scheme to obtain a coarse initialization.
-            Then, we start the adaptive adjustment to refine the rendering performance and keep the consistency in the clipping plane dimension
-        </p>
+    <section id="method">
+      <h2>How ClipGS works</h2>
+      <p>ClipGS learns from path-traced views of a volume with different camera poses and clipping heights. Each Gaussian learns a threshold that determines when it becomes visible. A small network then adjusts its position, scale and rotation as the plane moves.</p>
+      <a href="./assets/images/method.png"><img class="diagram" src="./assets/images/method.png" loading="lazy" width="6865" height="2557" alt="ClipGS first learns Gaussian visibility, then refines the visible Gaussians using the clipping plane and a deformation network."></a>
+      <details id="abstract">
+        <summary>Paper abstract</summary>
+        <p>The visualization of volumetric medical data is crucial for enhancing diagnostic accuracy and improving surgical planning and education.
+        Cinematic rendering techniques significantly enrich this process by providing high-quality visualizations that convey intricate anatomical details, thereby facilitating better understanding and decision-making in medical contexts.
+        However, the high computing cost and low rendering speed limit the requirement of interactive visualization in practical applications. In this paper, we introduce ClipGS, an innovative Gaussian splatting framework with the clipping plane supported, for interactive cinematic visualization of volumetric medical data.
+        To address the challenges posed by dynamic interactions, we propose a learnable truncation scheme that automatically adjusts the visibility of Gaussian primitives in response to the clipping plane.
+        Besides, we also design an adaptive adjustment model to dynamically adjust the deformation of Gaussians and refine the rendering performance.
+        We validate our method on five volumetric medical data (including CT and anatomical slice data), and reach an average 36.635 PSNR rendering quality with 156 FPS and 16.1 MB model size, outperforming state-of-the-art methods in rendering quality and efficiency.</p>
+      </details>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>The paper reports an average PSNR of 36.635 dB, 156 frames per second and a model size of 16.1 MB. The videos below compare the original ClipGS results with four baselines and the reference renders.</p>
+      <div class="choices" role="group" aria-label="Comparison scene">
+        <a href="./assets/videos/video2_slide2.mp4" aria-current="true">Head</a>
+        <a href="./assets/videos/video2_slide1.mp4">Skull</a>
+        <a href="./assets/videos/video2_slide4.mp4">Thorax</a>
+        <a href="./assets/videos/video2_slide3.mp4">Liver and kidney</a>
+        <a href="./assets/videos/video2_slide5.mp4">Lower limb</a>
       </div>
-    </div>
-  </section>
+      <video id="comparison" aria-label="Head comparison" width="1920" height="1080" controls loop muted playsinline preload="none" poster="./assets/images/compare-head.jpg" src="./assets/videos/video2_slide2.mp4"></video>
+      <p class="note">Each triplet shows PSNR, SSIM and LPIPS. For the separate evaluation of the retrained checkpoints, see the <a href="https://github.com/chengkunli96/ClipGS/blob/main/docs/RESULTS.md">evaluation notes</a> (restricted access).</p>
+    </section>
 
-
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre>
-<code>@article{li2025clipgs,
+    <section id="BibTeX">
+      <div class="citation"><h2>BibTeX</h2><button id="copy" hidden>Copy BibTeX</button></div>
+      <pre tabindex="0"><code>@inproceedings{li2025clipgs,
   title={ClipGS: Clippable Gaussian Splatting for Interactive Cinematic Visualization of Volumetric Medical Data},
   author={Li, Chengkun and Tong, Yuqi and Chen, Kai and Yang, Zhenya and Li, Ruiyang and Qiu, Shi and Chan, Jason Ying-Kuen and Heng, Pheng-Ann and Dou, Qi},
-  journal={arXiv preprint arXiv:2507.06647},
+  booktitle={Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025},
+  doi={10.1007/978-3-032-05127-1_13},
   year={2025}
-}</code>
-      </pre>
-    </div>
-  </section>
-
-
-  <footer class="footer">
-    <div class="container">
-      <div class="content has-text-centered">
-        <a class="icon-link" href="https://arxiv.org/abs/2311.12198">
-          <i class="fas fa-file-pdf"></i>
-        </a>
-        <a class="icon-link" href="https://github.com/med-air/GSR2" class="external-link" disabled>
-          <i class="fab fa-github"></i>
-        </a>
-      </div>
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-            <p>
-              The source code of this website is borrowed from <a
-                href="https://github.com/nerfies/nerfies.github.io">nerfies</a>.
-              We thank the authors for sharing the template.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+}</code></pre>
+    </section>
+  </main>
+  <footer>
+    <p>Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Code and medical assets have separate terms.</p>
+    <p>Visible Human Project data. Courtesy of the <a href="https://www.nlm.nih.gov/research/visible/getting_data.html">U.S. National Library of Medicine</a>. Liver and kidney data from the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1571260/">Chinese Visible Human Project</a>.</p>
   </footer>
-
 </body>
-
 </html>
